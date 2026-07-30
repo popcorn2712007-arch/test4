@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Pill Bottle IoT</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<header>
+
+    <div class="logo">
+        💊
+    </div>
+
+    <div>
+        <h1>Smart Pill Bottle</h1>
+
+        <p>
+            การออกแบบและพัฒนากระปุกยาพกพาอัจฉริยะ
+            ด้วยเทคโนโลยีอินเทอร์เน็ตในทุกสรรพสิ่ง
+            เพื่อแจ้งเตือนการรับประทานยา
+        </p>
+    </div>
+
+</header>
+
+<div class="container">
+
+    <!-- BLE -->
+
+    <div class="card">
+
+        <h2>📶 การเชื่อมต่ออุปกรณ์</h2>
+
+        <div class="status">
+
+            <span id="bleState" class="offline">
+                🔴 ยังไม่ได้เชื่อมต่อ
+            </span>
+
+        </div>
+
+        <div class="button-group">
+
+            <button id="connectBtn" class="connect">
+                เชื่อมต่อ ESP32
+            </button>
+
+            <button id="disconnectBtn" class="disconnect">
+                ยกเลิกการเชื่อมต่อ
+            </button>
+
+        </div>
+
+    </div>
+
+    <!-- Battery -->
+
+    <div class="card">
+
+        <h2>🔋 สถานะอุปกรณ์</h2>
+
+        <div class="device-grid">
+
+            <div>
+
+                <h3>Battery</h3>
+
+                <p id="batteryLevel">
+                    100%
+                </p>
+
+            </div>
+
+            <div>
+
+                <h3>Signal</h3>
+
+                <p id="signal">
+                    ดีมาก
+                </p>
+
+            </div>
+
+            <div>
+
+                <h3>สถานะ</h3>
+
+                <p id="deviceStatus">
+                    พร้อมใช้งาน
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Schedule -->
+
+    <div class="card">
+
+        <h2>⏰ ตั้งเวลารับประทานยา</h2>
+
+        <div class="schedule">
+
+            <label>
+
+                🌅 เช้า
+
+                <input type="time" id="morning">
+
+            </label>
+
+            <label>
+
+                ☀️ กลางวัน
+
+                <input type="time" id="noon">
+
+            </label>
+
+            <label>
+
+                🌇 เย็น
+
+                <input type="time" id="evening">
+
+            </label>
+
+            <label>
+
+                🌙 ก่อนนอน
+
+                <input type="time" id="night">
+
+            </label>
+
+        </div>
+
+        <button id="saveSchedule" class="save">
+
+            💾 บันทึกเวลา
+
+        </button>
+
+    </div>
+
+    <!-- Medication -->
+
+    <div class="card">
+
+        <h2>😊 สถานะการรับประทานยา</h2>
+
+        <table>
+
+            <thead>
+
+            <tr>
+
+                <th>ช่วงเวลา</th>
+
+                <th>สถานะ</th>
+
+            </tr>
+
+            </thead>
+
+            <tbody>
+
+            <tr>
+
+                <td>🌅 เช้า</td>
+
+                <td id="statusMorning">
+
+                    ⏳ รอเวลา
+
+                </td>
+
+            </tr>
+
+            <tr>
+
+                <td>☀️ กลางวัน</td>
+
+                <td id="statusNoon">
+
+                    ⏳ รอเวลา
+
+                </td>
+
+            </tr>
+
+            <tr>
+
+                <td>🌇 เย็น</td>
+
+                <td id="statusEvening">
+
+                    ⏳ รอเวลา
+
+                </td>
+
+            </tr>
+
+            <tr>
+
+                <td>🌙 ก่อนนอน</td>
+
+                <td id="statusNight">
+
+                    ⏳ รอเวลา
+
+                </td>
+
+            </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <!-- Notification -->
+
+    <div class="card">
+
+        <h2>🔔 การแจ้งเตือน</h2>
+
+        <div id="notificationBox">
+
+            ยังไม่มีการแจ้งเตือน
+
+        </div>
+
+    </div>
+
+    <!-- OLED -->
+
+    <div class="card">
+
+        <h2>📺 OLED Display</h2>
+
+        <div class="oled">
+
+<pre id="oledDisplay">
+ SMART PILL
+
+08:00
+
+😊 Ready
+
+BLE Ready
+</pre>
+
+        </div>
+
+    </div>
+
+    <!-- Control -->
+
+    <div class="card">
+
+        <h2>🎮 ควบคุมอุปกรณ์</h2>
+
+        <div class="button-group">
+
+            <button id="btnTaken">
+
+                ✅ รับยาแล้ว
+
+            </button>
+
+            <button id="btnMiss">
+
+                ❌ ยังไม่รับยา
+
+            </button>
+
+            <button id="btnAlert">
+
+                🔔 ทดสอบเสียงเตือน
+
+            </button>
+
+        </div>
+
+    </div>
+
+    <!-- History -->
+
+    <div class="card">
+
+        <h2>📋 ประวัติการรับประทานยา</h2>
+
+        <ul id="history">
+
+            <li>ยังไม่มีข้อมูล</li>
+
+        </ul>
+
+    </div>
+
+</div>
+
+<footer>
+
+    Smart Pill Bottle IoT Dashboard<br>
+
+    Developed for Research Project
+
+</footer>
+
+<script src="script.js"></script>
+
+</body>
+</html>
